@@ -1,0 +1,92 @@
+$ git clone https://github.com/SnehaSuman12/woof.git
+Cloning into 'woof'...
+warning: You appear to have cloned an empty repository.
+
+minsn@SNEHAHP15 UCRT64 ~
+$ cd woof
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git remote -v
+origin  https://github.com/SnehaSuman12/woof.git (fetch)
+origin  https://github.com/SnehaSuman12/woof.git (push)
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ echo "This is the original file">file1.txt
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ cat file1.txt
+This is the original file
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git add file1.txt
+warning: in the working copy of 'file1.txt', LF will be replaced by CRLF the next time Git touches it
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git commit -m "Initial commit"
+[main (root-commit) 75af0a7] Initial commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file1.txt
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git branch
+* main
+vi file1.txt
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ cat file1.txt
+This is the original file
+this is edit
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git add file1.txt
+warning: in the working copy of 'file1.txt', LF will be replaced by CRLF the next time Git touches it
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git commit -m "Second commit"
+[main 110e4de] Second commit
+ 1 file changed, 1 insertion(+)
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git log
+commit 110e4de6436225c56e948f46936301d24fc4b522 (HEAD -> main)
+Author: Sneha <minsneha12@gmail.com>
+Date:   Fri Nov 27 02:46:59 2026 +0530
+
+    Second commit
+
+commit 75af0a7643d3c0cb064e22813e9fc675a8a40e37 (origin/main)
+Author: Sneha <minsneha12@gmail.com>
+Date:   Fri Nov 27 02:42:34 2026 +0530
+
+    Initial commit
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git fetch origin
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git push origin main
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Writing objects: 100% (3/3), 271 bytes | 271.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/SnehaSuman12/woof.git
+   75af0a7..110e4de  main -> main
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git rebase origin/main
+Current branch main is up to date.
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ vi file1.txt
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git add file1.txt
+warning: in the working copy of 'file1.txt', LF will be replaced by CRLF the next time Git touches it
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git commit -m "whatever"
+[main 69faf5a] whatever
+ 1 file changed, 1 deletion(-)
+
+minsn@SNEHAHP15 UCRT64 ~/woof (main)
+$ git rebase --continue
+fatal: no rebase in progress
